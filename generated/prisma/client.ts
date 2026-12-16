@@ -119,3 +119,8 @@ export type CreativeItem = Prisma.CreativeItemModel;
  *
  */
 export type SiteContact = Prisma.SiteContactModel;
+/**
+ * Model NewsPost
+ *
+ */
+export type NewsPost = Prisma.NewsPostModel;

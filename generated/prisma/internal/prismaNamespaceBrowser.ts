@@ -62,6 +62,7 @@ export const ModelName = {
   IntroGameHead: "IntroGameHead",
   CreativeItem: "CreativeItem",
   SiteContact: "SiteContact",
+  NewsPost: "NewsPost",
 } as const;
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
@@ -291,6 +292,21 @@ export const SiteContactScalarFieldEnum = {
 
 export type SiteContactScalarFieldEnum =
   (typeof SiteContactScalarFieldEnum)[keyof typeof SiteContactScalarFieldEnum];
+
+export const NewsPostScalarFieldEnum = {
+  id: "id",
+  title: "title",
+  excerpt: "excerpt",
+  body: "body",
+  coverAssetId: "coverAssetId",
+  published: "published",
+  publishedAt: "publishedAt",
+  createdAt: "createdAt",
+  updatedAt: "updatedAt",
+} as const;
+
+export type NewsPostScalarFieldEnum =
+  (typeof NewsPostScalarFieldEnum)[keyof typeof NewsPostScalarFieldEnum];
 
 export const SortOrder = {
   asc: "asc",

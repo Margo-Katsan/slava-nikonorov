@@ -301,6 +301,7 @@ export type MediaAssetWhereInput = {
   bioFrames?: Prisma.BioFilmFrameListRelationFilter;
   introGameHeads?: Prisma.IntroGameHeadListRelationFilter;
   creativeItems?: Prisma.CreativeItemListRelationFilter;
+  newsCovers?: Prisma.NewsPostListRelationFilter;
 };
 
 export type MediaAssetOrderByWithRelationInput = {
@@ -321,6 +322,7 @@ export type MediaAssetOrderByWithRelationInput = {
   bioFrames?: Prisma.BioFilmFrameOrderByRelationAggregateInput;
   introGameHeads?: Prisma.IntroGameHeadOrderByRelationAggregateInput;
   creativeItems?: Prisma.CreativeItemOrderByRelationAggregateInput;
+  newsCovers?: Prisma.NewsPostOrderByRelationAggregateInput;
 };
 
 export type MediaAssetWhereUniqueInput = Prisma.AtLeast<
@@ -345,6 +347,7 @@ export type MediaAssetWhereUniqueInput = Prisma.AtLeast<
     bioFrames?: Prisma.BioFilmFrameListRelationFilter;
     introGameHeads?: Prisma.IntroGameHeadListRelationFilter;
     creativeItems?: Prisma.CreativeItemListRelationFilter;
+    newsCovers?: Prisma.NewsPostListRelationFilter;
   },
   "id" | "assetId" | "publicId"
 >;
@@ -413,6 +416,7 @@ export type MediaAssetCreateInput = {
   bioFrames?: Prisma.BioFilmFrameCreateNestedManyWithoutMediaAssetInput;
   introGameHeads?: Prisma.IntroGameHeadCreateNestedManyWithoutMediaAssetInput;
   creativeItems?: Prisma.CreativeItemCreateNestedManyWithoutMediaAssetInput;
+  newsCovers?: Prisma.NewsPostCreateNestedManyWithoutCoverAssetInput;
 };
 
 export type MediaAssetUncheckedCreateInput = {
@@ -433,6 +437,7 @@ export type MediaAssetUncheckedCreateInput = {
   bioFrames?: Prisma.BioFilmFrameUncheckedCreateNestedManyWithoutMediaAssetInput;
   introGameHeads?: Prisma.IntroGameHeadUncheckedCreateNestedManyWithoutMediaAssetInput;
   creativeItems?: Prisma.CreativeItemUncheckedCreateNestedManyWithoutMediaAssetInput;
+  newsCovers?: Prisma.NewsPostUncheckedCreateNestedManyWithoutCoverAssetInput;
 };
 
 export type MediaAssetUpdateInput = {
@@ -453,6 +458,7 @@ export type MediaAssetUpdateInput = {
   bioFrames?: Prisma.BioFilmFrameUpdateManyWithoutMediaAssetNestedInput;
   introGameHeads?: Prisma.IntroGameHeadUpdateManyWithoutMediaAssetNestedInput;
   creativeItems?: Prisma.CreativeItemUpdateManyWithoutMediaAssetNestedInput;
+  newsCovers?: Prisma.NewsPostUpdateManyWithoutCoverAssetNestedInput;
 };
 
 export type MediaAssetUncheckedUpdateInput = {
@@ -473,6 +479,7 @@ export type MediaAssetUncheckedUpdateInput = {
   bioFrames?: Prisma.BioFilmFrameUncheckedUpdateManyWithoutMediaAssetNestedInput;
   introGameHeads?: Prisma.IntroGameHeadUncheckedUpdateManyWithoutMediaAssetNestedInput;
   creativeItems?: Prisma.CreativeItemUncheckedUpdateManyWithoutMediaAssetNestedInput;
+  newsCovers?: Prisma.NewsPostUncheckedUpdateManyWithoutCoverAssetNestedInput;
 };
 
 export type MediaAssetCreateManyInput = {
@@ -688,6 +695,34 @@ export type MediaAssetUpdateOneWithoutCreativeItemsNestedInput = {
   >;
 };
 
+export type MediaAssetCreateNestedOneWithoutNewsCoversInput = {
+  create?: Prisma.XOR<
+    Prisma.MediaAssetCreateWithoutNewsCoversInput,
+    Prisma.MediaAssetUncheckedCreateWithoutNewsCoversInput
+  >;
+  connectOrCreate?: Prisma.MediaAssetCreateOrConnectWithoutNewsCoversInput;
+  connect?: Prisma.MediaAssetWhereUniqueInput;
+};
+
+export type MediaAssetUpdateOneWithoutNewsCoversNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.MediaAssetCreateWithoutNewsCoversInput,
+    Prisma.MediaAssetUncheckedCreateWithoutNewsCoversInput
+  >;
+  connectOrCreate?: Prisma.MediaAssetCreateOrConnectWithoutNewsCoversInput;
+  upsert?: Prisma.MediaAssetUpsertWithoutNewsCoversInput;
+  disconnect?: Prisma.MediaAssetWhereInput | boolean;
+  delete?: Prisma.MediaAssetWhereInput | boolean;
+  connect?: Prisma.MediaAssetWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.MediaAssetUpdateToOneWithWhereWithoutNewsCoversInput,
+      Prisma.MediaAssetUpdateWithoutNewsCoversInput
+    >,
+    Prisma.MediaAssetUncheckedUpdateWithoutNewsCoversInput
+  >;
+};
+
 export type MediaAssetCreateWithoutBioFramesInput = {
   id?: string;
   assetId: string;
@@ -705,6 +740,7 @@ export type MediaAssetCreateWithoutBioFramesInput = {
   updatedAt?: Date | string;
   introGameHeads?: Prisma.IntroGameHeadCreateNestedManyWithoutMediaAssetInput;
   creativeItems?: Prisma.CreativeItemCreateNestedManyWithoutMediaAssetInput;
+  newsCovers?: Prisma.NewsPostCreateNestedManyWithoutCoverAssetInput;
 };
 
 export type MediaAssetUncheckedCreateWithoutBioFramesInput = {
@@ -724,6 +760,7 @@ export type MediaAssetUncheckedCreateWithoutBioFramesInput = {
   updatedAt?: Date | string;
   introGameHeads?: Prisma.IntroGameHeadUncheckedCreateNestedManyWithoutMediaAssetInput;
   creativeItems?: Prisma.CreativeItemUncheckedCreateNestedManyWithoutMediaAssetInput;
+  newsCovers?: Prisma.NewsPostUncheckedCreateNestedManyWithoutCoverAssetInput;
 };
 
 export type MediaAssetCreateOrConnectWithoutBioFramesInput = {
@@ -771,6 +808,7 @@ export type MediaAssetUpdateWithoutBioFramesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   introGameHeads?: Prisma.IntroGameHeadUpdateManyWithoutMediaAssetNestedInput;
   creativeItems?: Prisma.CreativeItemUpdateManyWithoutMediaAssetNestedInput;
+  newsCovers?: Prisma.NewsPostUpdateManyWithoutCoverAssetNestedInput;
 };
 
 export type MediaAssetUncheckedUpdateWithoutBioFramesInput = {
@@ -790,6 +828,7 @@ export type MediaAssetUncheckedUpdateWithoutBioFramesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   introGameHeads?: Prisma.IntroGameHeadUncheckedUpdateManyWithoutMediaAssetNestedInput;
   creativeItems?: Prisma.CreativeItemUncheckedUpdateManyWithoutMediaAssetNestedInput;
+  newsCovers?: Prisma.NewsPostUncheckedUpdateManyWithoutCoverAssetNestedInput;
 };
 
 export type MediaAssetCreateWithoutIntroGameHeadsInput = {
@@ -809,6 +848,7 @@ export type MediaAssetCreateWithoutIntroGameHeadsInput = {
   updatedAt?: Date | string;
   bioFrames?: Prisma.BioFilmFrameCreateNestedManyWithoutMediaAssetInput;
   creativeItems?: Prisma.CreativeItemCreateNestedManyWithoutMediaAssetInput;
+  newsCovers?: Prisma.NewsPostCreateNestedManyWithoutCoverAssetInput;
 };
 
 export type MediaAssetUncheckedCreateWithoutIntroGameHeadsInput = {
@@ -828,6 +868,7 @@ export type MediaAssetUncheckedCreateWithoutIntroGameHeadsInput = {
   updatedAt?: Date | string;
   bioFrames?: Prisma.BioFilmFrameUncheckedCreateNestedManyWithoutMediaAssetInput;
   creativeItems?: Prisma.CreativeItemUncheckedCreateNestedManyWithoutMediaAssetInput;
+  newsCovers?: Prisma.NewsPostUncheckedCreateNestedManyWithoutCoverAssetInput;
 };
 
 export type MediaAssetCreateOrConnectWithoutIntroGameHeadsInput = {
@@ -875,6 +916,7 @@ export type MediaAssetUpdateWithoutIntroGameHeadsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   bioFrames?: Prisma.BioFilmFrameUpdateManyWithoutMediaAssetNestedInput;
   creativeItems?: Prisma.CreativeItemUpdateManyWithoutMediaAssetNestedInput;
+  newsCovers?: Prisma.NewsPostUpdateManyWithoutCoverAssetNestedInput;
 };
 
 export type MediaAssetUncheckedUpdateWithoutIntroGameHeadsInput = {
@@ -894,6 +936,7 @@ export type MediaAssetUncheckedUpdateWithoutIntroGameHeadsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   bioFrames?: Prisma.BioFilmFrameUncheckedUpdateManyWithoutMediaAssetNestedInput;
   creativeItems?: Prisma.CreativeItemUncheckedUpdateManyWithoutMediaAssetNestedInput;
+  newsCovers?: Prisma.NewsPostUncheckedUpdateManyWithoutCoverAssetNestedInput;
 };
 
 export type MediaAssetCreateWithoutCreativeItemsInput = {
@@ -913,6 +956,7 @@ export type MediaAssetCreateWithoutCreativeItemsInput = {
   updatedAt?: Date | string;
   bioFrames?: Prisma.BioFilmFrameCreateNestedManyWithoutMediaAssetInput;
   introGameHeads?: Prisma.IntroGameHeadCreateNestedManyWithoutMediaAssetInput;
+  newsCovers?: Prisma.NewsPostCreateNestedManyWithoutCoverAssetInput;
 };
 
 export type MediaAssetUncheckedCreateWithoutCreativeItemsInput = {
@@ -932,6 +976,7 @@ export type MediaAssetUncheckedCreateWithoutCreativeItemsInput = {
   updatedAt?: Date | string;
   bioFrames?: Prisma.BioFilmFrameUncheckedCreateNestedManyWithoutMediaAssetInput;
   introGameHeads?: Prisma.IntroGameHeadUncheckedCreateNestedManyWithoutMediaAssetInput;
+  newsCovers?: Prisma.NewsPostUncheckedCreateNestedManyWithoutCoverAssetInput;
 };
 
 export type MediaAssetCreateOrConnectWithoutCreativeItemsInput = {
@@ -979,6 +1024,7 @@ export type MediaAssetUpdateWithoutCreativeItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   bioFrames?: Prisma.BioFilmFrameUpdateManyWithoutMediaAssetNestedInput;
   introGameHeads?: Prisma.IntroGameHeadUpdateManyWithoutMediaAssetNestedInput;
+  newsCovers?: Prisma.NewsPostUpdateManyWithoutCoverAssetNestedInput;
 };
 
 export type MediaAssetUncheckedUpdateWithoutCreativeItemsInput = {
@@ -998,6 +1044,115 @@ export type MediaAssetUncheckedUpdateWithoutCreativeItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   bioFrames?: Prisma.BioFilmFrameUncheckedUpdateManyWithoutMediaAssetNestedInput;
   introGameHeads?: Prisma.IntroGameHeadUncheckedUpdateManyWithoutMediaAssetNestedInput;
+  newsCovers?: Prisma.NewsPostUncheckedUpdateManyWithoutCoverAssetNestedInput;
+};
+
+export type MediaAssetCreateWithoutNewsCoversInput = {
+  id?: string;
+  assetId: string;
+  publicId: string;
+  title: string;
+  url: string;
+  resourceType: string;
+  category: string;
+  format?: string | null;
+  bytes: number;
+  width?: number | null;
+  height?: number | null;
+  duration?: number | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  bioFrames?: Prisma.BioFilmFrameCreateNestedManyWithoutMediaAssetInput;
+  introGameHeads?: Prisma.IntroGameHeadCreateNestedManyWithoutMediaAssetInput;
+  creativeItems?: Prisma.CreativeItemCreateNestedManyWithoutMediaAssetInput;
+};
+
+export type MediaAssetUncheckedCreateWithoutNewsCoversInput = {
+  id?: string;
+  assetId: string;
+  publicId: string;
+  title: string;
+  url: string;
+  resourceType: string;
+  category: string;
+  format?: string | null;
+  bytes: number;
+  width?: number | null;
+  height?: number | null;
+  duration?: number | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  bioFrames?: Prisma.BioFilmFrameUncheckedCreateNestedManyWithoutMediaAssetInput;
+  introGameHeads?: Prisma.IntroGameHeadUncheckedCreateNestedManyWithoutMediaAssetInput;
+  creativeItems?: Prisma.CreativeItemUncheckedCreateNestedManyWithoutMediaAssetInput;
+};
+
+export type MediaAssetCreateOrConnectWithoutNewsCoversInput = {
+  where: Prisma.MediaAssetWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.MediaAssetCreateWithoutNewsCoversInput,
+    Prisma.MediaAssetUncheckedCreateWithoutNewsCoversInput
+  >;
+};
+
+export type MediaAssetUpsertWithoutNewsCoversInput = {
+  update: Prisma.XOR<
+    Prisma.MediaAssetUpdateWithoutNewsCoversInput,
+    Prisma.MediaAssetUncheckedUpdateWithoutNewsCoversInput
+  >;
+  create: Prisma.XOR<
+    Prisma.MediaAssetCreateWithoutNewsCoversInput,
+    Prisma.MediaAssetUncheckedCreateWithoutNewsCoversInput
+  >;
+  where?: Prisma.MediaAssetWhereInput;
+};
+
+export type MediaAssetUpdateToOneWithWhereWithoutNewsCoversInput = {
+  where?: Prisma.MediaAssetWhereInput;
+  data: Prisma.XOR<
+    Prisma.MediaAssetUpdateWithoutNewsCoversInput,
+    Prisma.MediaAssetUncheckedUpdateWithoutNewsCoversInput
+  >;
+};
+
+export type MediaAssetUpdateWithoutNewsCoversInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  assetId?: Prisma.StringFieldUpdateOperationsInput | string;
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string;
+  title?: Prisma.StringFieldUpdateOperationsInput | string;
+  url?: Prisma.StringFieldUpdateOperationsInput | string;
+  resourceType?: Prisma.StringFieldUpdateOperationsInput | string;
+  category?: Prisma.StringFieldUpdateOperationsInput | string;
+  format?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  bytes?: Prisma.IntFieldUpdateOperationsInput | number;
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  duration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  bioFrames?: Prisma.BioFilmFrameUpdateManyWithoutMediaAssetNestedInput;
+  introGameHeads?: Prisma.IntroGameHeadUpdateManyWithoutMediaAssetNestedInput;
+  creativeItems?: Prisma.CreativeItemUpdateManyWithoutMediaAssetNestedInput;
+};
+
+export type MediaAssetUncheckedUpdateWithoutNewsCoversInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  assetId?: Prisma.StringFieldUpdateOperationsInput | string;
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string;
+  title?: Prisma.StringFieldUpdateOperationsInput | string;
+  url?: Prisma.StringFieldUpdateOperationsInput | string;
+  resourceType?: Prisma.StringFieldUpdateOperationsInput | string;
+  category?: Prisma.StringFieldUpdateOperationsInput | string;
+  format?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  bytes?: Prisma.IntFieldUpdateOperationsInput | number;
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  duration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  bioFrames?: Prisma.BioFilmFrameUncheckedUpdateManyWithoutMediaAssetNestedInput;
+  introGameHeads?: Prisma.IntroGameHeadUncheckedUpdateManyWithoutMediaAssetNestedInput;
+  creativeItems?: Prisma.CreativeItemUncheckedUpdateManyWithoutMediaAssetNestedInput;
 };
 
 /**
@@ -1008,6 +1163,7 @@ export type MediaAssetCountOutputType = {
   bioFrames: number;
   introGameHeads: number;
   creativeItems: number;
+  newsCovers: number;
 };
 
 export type MediaAssetCountOutputTypeSelect<
@@ -1016,6 +1172,7 @@ export type MediaAssetCountOutputTypeSelect<
   bioFrames?: boolean | MediaAssetCountOutputTypeCountBioFramesArgs;
   introGameHeads?: boolean | MediaAssetCountOutputTypeCountIntroGameHeadsArgs;
   creativeItems?: boolean | MediaAssetCountOutputTypeCountCreativeItemsArgs;
+  newsCovers?: boolean | MediaAssetCountOutputTypeCountNewsCoversArgs;
 };
 
 /**
@@ -1057,6 +1214,15 @@ export type MediaAssetCountOutputTypeCountCreativeItemsArgs<
   where?: Prisma.CreativeItemWhereInput;
 };
 
+/**
+ * MediaAssetCountOutputType without action
+ */
+export type MediaAssetCountOutputTypeCountNewsCoversArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.NewsPostWhereInput;
+};
+
 export type MediaAssetSelect<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
 > = runtime.Types.Extensions.GetSelect<
@@ -1078,6 +1244,7 @@ export type MediaAssetSelect<
     bioFrames?: boolean | Prisma.MediaAsset$bioFramesArgs<ExtArgs>;
     introGameHeads?: boolean | Prisma.MediaAsset$introGameHeadsArgs<ExtArgs>;
     creativeItems?: boolean | Prisma.MediaAsset$creativeItemsArgs<ExtArgs>;
+    newsCovers?: boolean | Prisma.MediaAsset$newsCoversArgs<ExtArgs>;
     _count?: boolean | Prisma.MediaAssetCountOutputTypeDefaultArgs<ExtArgs>;
   },
   ExtArgs["result"]["mediaAsset"]
@@ -1169,6 +1336,7 @@ export type MediaAssetInclude<
   bioFrames?: boolean | Prisma.MediaAsset$bioFramesArgs<ExtArgs>;
   introGameHeads?: boolean | Prisma.MediaAsset$introGameHeadsArgs<ExtArgs>;
   creativeItems?: boolean | Prisma.MediaAsset$creativeItemsArgs<ExtArgs>;
+  newsCovers?: boolean | Prisma.MediaAsset$newsCoversArgs<ExtArgs>;
   _count?: boolean | Prisma.MediaAssetCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type MediaAssetIncludeCreateManyAndReturn<
@@ -1186,6 +1354,7 @@ export type $MediaAssetPayload<
     bioFrames: Prisma.$BioFilmFramePayload<ExtArgs>[];
     introGameHeads: Prisma.$IntroGameHeadPayload<ExtArgs>[];
     creativeItems: Prisma.$CreativeItemPayload<ExtArgs>[];
+    newsCovers: Prisma.$NewsPostPayload<ExtArgs>[];
   };
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
@@ -1774,6 +1943,17 @@ export interface Prisma__MediaAssetClient<
       >
     | Null
   >;
+  newsCovers<T extends Prisma.MediaAsset$newsCoversArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.MediaAsset$newsCoversArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$NewsPostPayload<ExtArgs>,
+        T,
+        "findMany",
+        GlobalOmitOptions
+      >
+    | Null
+  >;
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2323,6 +2503,32 @@ export type MediaAsset$creativeItemsArgs<
   take?: number;
   skip?: number;
   distinct?: Prisma.CreativeItemScalarFieldEnum | Prisma.CreativeItemScalarFieldEnum[];
+};
+
+/**
+ * MediaAsset.newsCovers
+ */
+export type MediaAsset$newsCoversArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the NewsPost
+   */
+  select?: Prisma.NewsPostSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the NewsPost
+   */
+  omit?: Prisma.NewsPostOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NewsPostInclude<ExtArgs> | null;
+  where?: Prisma.NewsPostWhereInput;
+  orderBy?: Prisma.NewsPostOrderByWithRelationInput | Prisma.NewsPostOrderByWithRelationInput[];
+  cursor?: Prisma.NewsPostWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?: Prisma.NewsPostScalarFieldEnum | Prisma.NewsPostScalarFieldEnum[];
 };
 
 /**
