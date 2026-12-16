@@ -406,6 +406,7 @@ export const ModelName = {
   IntroGameHead: "IntroGameHead",
   CreativeItem: "CreativeItem",
   SiteContact: "SiteContact",
+  NewsPost: "NewsPost",
 } as const;
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
@@ -440,7 +441,8 @@ export type TypeMap<
       | "introGameSettings"
       | "introGameHead"
       | "creativeItem"
-      | "siteContact";
+      | "siteContact"
+      | "newsPost";
     txIsolationLevel: TransactionIsolationLevel;
   };
   model: {
@@ -1560,6 +1562,80 @@ export type TypeMap<
         };
       };
     };
+    NewsPost: {
+      payload: Prisma.$NewsPostPayload<ExtArgs>;
+      fields: Prisma.NewsPostFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.NewsPostFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPostPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.NewsPostFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPostPayload>;
+        };
+        findFirst: {
+          args: Prisma.NewsPostFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPostPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.NewsPostFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPostPayload>;
+        };
+        findMany: {
+          args: Prisma.NewsPostFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPostPayload>[];
+        };
+        create: {
+          args: Prisma.NewsPostCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPostPayload>;
+        };
+        createMany: {
+          args: Prisma.NewsPostCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.NewsPostCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPostPayload>[];
+        };
+        delete: {
+          args: Prisma.NewsPostDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPostPayload>;
+        };
+        update: {
+          args: Prisma.NewsPostUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPostPayload>;
+        };
+        deleteMany: {
+          args: Prisma.NewsPostDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.NewsPostUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.NewsPostUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPostPayload>[];
+        };
+        upsert: {
+          args: Prisma.NewsPostUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPostPayload>;
+        };
+        aggregate: {
+          args: Prisma.NewsPostAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNewsPost>;
+        };
+        groupBy: {
+          args: Prisma.NewsPostGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.NewsPostGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.NewsPostCountArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.NewsPostCountAggregateOutputType> | number;
+        };
+      };
+    };
   };
 } & {
   other: {
@@ -1810,6 +1886,21 @@ export const SiteContactScalarFieldEnum = {
 
 export type SiteContactScalarFieldEnum =
   (typeof SiteContactScalarFieldEnum)[keyof typeof SiteContactScalarFieldEnum];
+
+export const NewsPostScalarFieldEnum = {
+  id: "id",
+  title: "title",
+  excerpt: "excerpt",
+  body: "body",
+  coverAssetId: "coverAssetId",
+  published: "published",
+  publishedAt: "publishedAt",
+  createdAt: "createdAt",
+  updatedAt: "updatedAt",
+} as const;
+
+export type NewsPostScalarFieldEnum =
+  (typeof NewsPostScalarFieldEnum)[keyof typeof NewsPostScalarFieldEnum];
 
 export const SortOrder = {
   asc: "asc",
@@ -2063,6 +2154,7 @@ export type GlobalOmitConfig = {
   introGameHead?: Prisma.IntroGameHeadOmit;
   creativeItem?: Prisma.CreativeItemOmit;
   siteContact?: Prisma.SiteContactOmit;
+  newsPost?: Prisma.NewsPostOmit;
 };
 
 /* Types for Logging */

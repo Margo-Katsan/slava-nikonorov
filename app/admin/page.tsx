@@ -7,6 +7,7 @@ import {
   Gamepad2,
   Images,
   MessageSquareQuote,
+  Newspaper,
   Palette,
   PenLine,
   Settings,
@@ -51,6 +52,7 @@ export default async function AdminDashboard() {
   const total = items.reduce((sum, entry) => sum + entry._count._all, 0);
 
   const quick = [
+    { href: "/admin/news", text: "Керувати новинами", icon: Newspaper },
     { href: "/admin/status", text: "Оновити думку", icon: MessageSquareQuote },
     { href: "/admin/media", text: "Завантажити файли", icon: FolderOpen },
     { href: "/admin/intro", text: "Налаштувати гру", icon: Gamepad2 },

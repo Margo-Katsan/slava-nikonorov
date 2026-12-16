@@ -22,4 +22,5 @@ export type * from "./models/IntroGameSettings";
 export type * from "./models/IntroGameHead";
 export type * from "./models/CreativeItem";
 export type * from "./models/SiteContact";
+export type * from "./models/NewsPost";
 export type * from "./commonInputTypes";

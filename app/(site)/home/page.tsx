@@ -6,6 +6,7 @@ import { BioSection } from "@/components/BioSection";
 import { ContactSection } from "@/components/ContactSection";
 import { HeroFaces } from "@/components/HeroFaces";
 import { ArrowUpRight } from "@/components/Icons";
+import { NewsSection } from "@/components/NewsSection";
 import { TodayThought } from "@/components/TodayThought";
 
 import { sections } from "@/lib/content";
@@ -321,6 +322,7 @@ export default function Home() {
         aria-hidden="true"
         className="mx-auto h-px w-full max-w-[1280px] bg-gradient-to-r from-transparent via-site-border/55 to-transparent"
       />
+      <NewsSection />
       <BioSection />
       <ContactSection />
 
